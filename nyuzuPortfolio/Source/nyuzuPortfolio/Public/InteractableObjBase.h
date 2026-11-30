@@ -59,15 +59,19 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
     FText InteractionText;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Button")
+    // 再タッチできるか(false なら1回だけ)
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
     bool ReTach = true;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
-    int ReTachMax = 0;
+    // 最大で何回インタラクトできるか(0 なら無制限)
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction", meta = (ClampMin = "0"))
+    int32 ReTachMax = 0;
 
-    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
-    int CurrentTach = 0;
+    // 今までにインタラクトした回数
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
+    int32 CurrentTach = 0;
 
-    UFUNCTION(BluprinteReadOnly, Category = "Interaction")
+    // まだインタラクトできるなら回数を1増やして true を返す
+    UFUNCTION(BlueprintCallable, Category = "Interaction")
     bool ReTachCount();
 };

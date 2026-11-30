@@ -35,11 +35,12 @@ protected:
 	void SetSignalCounter(int MaxCount);
 
 	UFUNCTION(BlueprintCallable, Category = "Button")
-	int GetCurrentSignalCount();
+	int GetCurrentSignalCount() const { return SignalCounter; }
 
-	UFUNCTION(BlueprintCallable, Category = "Button")
-	bool SameObj = true;
+	UPROPERTY(EditAnywhere, Category = "Button")
+	bool bAllowSameSender = false;
 
-	TArray<AActor*>Senders;
+private:
+	TArray<TObjectPtr<AActor>>Senders;
 	//送信者をリストで保存してかぶってないかの確認
 };

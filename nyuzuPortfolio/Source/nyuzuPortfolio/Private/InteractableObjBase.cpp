@@ -21,7 +21,7 @@ void AInteractableObjBase::Interact_Implementation(AActor* InteractInstigator)
         return;
     }
 
-    if (ReTachCount) 
+    if (!ReTachCount()) 
     {
         return;
     }
@@ -60,22 +60,19 @@ void AInteractableObjBase::PlayInteractionCamera(AActor* InteractInstigator) con
 
 bool AInteractableObjBase::ReTachCount() 
 {
-    if (!ReTach && CurrentTach != 0)
+    // 再タッチ不可なら1回目だけ通す
+    if (!ReTach && CurrentTach >= 1)
     {
         return false;
     }
 
+    // 上限ありで、もう上限に達している
+    if (ReTachMax > 0 && CurrentTach >= ReTachMax)
+    {
+        return false;
+    }
+
+    // 判定してから回数を増やす(先に増やすと1回少なくなる)
     CurrentTach++;
-
-    if(ReTachMax == 0)
-    {
-        return true;
-    }
-
-    if (CurrentTach >= ReTachMax) 
-    {
-        return false;
-    }
-
     return true;
 }
