@@ -58,6 +58,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Input")
 	TObjectPtr<UInputAction> InteractAction;
 
+	/** Movement Objct Input Action */
+	UPROPERTY(EditAnywhere, Category = "Input")
+	TObjectPtr<UInputAction> MovementObjAction;
+
+
 	
 public:
 	AnyuzuPortfolioCharacter();
@@ -88,6 +93,9 @@ protected:
 
 	/** Called from Input Actions for interact input */
 	void Interact();
+
+	/** ものを動かすチェックと動作　*/
+	void MovementObj();
 
 protected:
 
