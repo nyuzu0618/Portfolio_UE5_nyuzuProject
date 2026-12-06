@@ -12,6 +12,8 @@ class USkeletalMeshComponent;
 class UCameraComponent;
 class UInputAction;
 class UInteractionComponent;
+class UPhysicsHandleComponent;
+class UPhysicsGrabComponent;
 struct FInputActionValue;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
@@ -35,6 +37,14 @@ class AnyuzuPortfolioCharacter : public ACharacter
 	/** 視線の先のものにインタラクトする */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<UInteractionComponent> InteractionComponent;
+
+	/** 掴んだ物を目標位置へ引っ張る(物理拘束) */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UPhysicsHandleComponent> PhysicsHandleComponent;
+
+	/** 何を掴むか決めて、毎フレーム目標位置を更新する */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UPhysicsGrabComponent> PhysicsGrabComponent;
 
 protected:
 

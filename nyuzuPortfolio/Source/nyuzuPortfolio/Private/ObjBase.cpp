@@ -7,16 +7,28 @@
 
 // Sets default values
 AObjBase::AObjBase()
+	: AObjBase(false)
+{
+}
+
+AObjBase::AObjBase(bool bMeshAsRoot)
 {
  	// 基本は Tick しない。必要なクラスだけ有効にする
 	PrimaryActorTick.bCanEverTick = false;
 
 	//見た目の設定
-	SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneRoot"));
-	RootComponent = SceneRoot;
-
 	MeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
-	MeshComponent->SetupAttachment(SceneRoot);
+
+	if (bMeshAsRoot)
+	{
+		RootComponent = MeshComponent;
+	}
+	else
+	{
+		SceneRoot = CreateDefaultSubobject<USceneComponent>(TEXT("SceneRoot"));
+		RootComponent = SceneRoot;
+		MeshComponent->SetupAttachment(SceneRoot);
+	}
 }
 
 // Called when the game starts or when spawned
@@ -43,4 +55,4 @@ void AObjBase::SetObjectActive(bool bNewActive) {
 
 UStaticMeshComponent* AObjBase::GetMeshComponent() const {
 	return MeshComponent;
-}
+}

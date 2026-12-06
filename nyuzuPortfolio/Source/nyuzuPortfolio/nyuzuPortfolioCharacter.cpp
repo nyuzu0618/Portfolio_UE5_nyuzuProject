@@ -9,6 +9,8 @@
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "InteractionComponent.h"
+#include "PhysicsGrabComponent.h"
+#include "PhysicsEngine/PhysicsHandleComponent.h"
 #include "nyuzuPortfolio.h"
 
 AnyuzuPortfolioCharacter::AnyuzuPortfolioCharacter()
@@ -36,6 +38,10 @@ AnyuzuPortfolioCharacter::AnyuzuPortfolioCharacter()
 
 	// Create the Interaction Component
 	InteractionComponent = CreateDefaultSubobject<UInteractionComponent>(TEXT("InteractionComponent"));
+
+	// Create the Physics Handle / Grab Component
+	PhysicsHandleComponent = CreateDefaultSubobject<UPhysicsHandleComponent>(TEXT("PhysicsHandleComponent"));
+	PhysicsGrabComponent = CreateDefaultSubobject<UPhysicsGrabComponent>(TEXT("PhysicsGrabComponent"));
 
 	// configure the character comps
 	GetMesh()->SetOwnerNoSee(true);
@@ -66,6 +72,9 @@ void AnyuzuPortfolioCharacter::SetupPlayerInputComponent(UInputComponent* Player
 
 		//Interact
 		EnhancedInputComponent->BindAction( InteractAction, ETriggerEvent::Started, this, &AnyuzuPortfolioCharacter::Interact );
+
+		// 持つ・離す(押すたびに切り替え)
+		EnhancedInputComponent->BindAction(MovementObjAction, ETriggerEvent::Started, this, &AnyuzuPortfolioCharacter::MovementObj);
 	}
 	else
 	{
@@ -131,5 +140,13 @@ void AnyuzuPortfolioCharacter::Interact()
 	if (InteractionComponent)
 	{
 		InteractionComponent->TryInteract();
+	}
+}
+
+void AnyuzuPortfolioCharacter::MovementObj()
+{
+	if (PhysicsGrabComponent)
+	{
+		PhysicsGrabComponent->ToggleGrab();
 	}
 }

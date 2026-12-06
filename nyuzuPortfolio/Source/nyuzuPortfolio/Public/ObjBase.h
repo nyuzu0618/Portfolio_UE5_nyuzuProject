@@ -18,6 +18,13 @@ public:
 	// Sets default values for this actor's properties
 	AObjBase();
 
+protected:
+	// bMeshAsRoot = true なら MeshComponent をルートにする(SceneRoot は作らない)
+	// 物理で動かすオブジェクトは Mesh がルートでないと Actor の位置が付いてこないため
+	explicit AObjBase(bool bMeshAsRoot);
+
+public:
+
 
 	//有効・無効の切り替え（無効時は非表示・当たり判定なし）
 	UFUNCTION(BlueprintCallable, Category = "Object")
@@ -54,7 +61,7 @@ private:
 	FText Description;
 
 
-	//オブジェクトの見た目
+	//オブジェクトの見た目(bMeshAsRoot のときは SceneRoot は nullptr)
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USceneComponent> SceneRoot;
