@@ -58,7 +58,7 @@ protected:
 
 	// これより重い物は掴めない(kg)。0 なら無制限
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grab", meta = (ClampMin = "0.0"))
-	float MaxGrabMass = 100.0f;
+	float MaxGrabMass = 0.0f;
 
 	// 持っている物をカメラの向きに合わせて回すか(false なら掴んだ向きのまま固定)
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Grab")

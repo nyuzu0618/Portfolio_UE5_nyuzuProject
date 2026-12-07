@@ -145,8 +145,10 @@ void AnyuzuPortfolioCharacter::Interact()
 
 void AnyuzuPortfolioCharacter::MovementObj()
 {
+	
 	if (PhysicsGrabComponent)
 	{
+		
 		PhysicsGrabComponent->ToggleGrab();
 	}
 }

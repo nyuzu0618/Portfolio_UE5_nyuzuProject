@@ -120,6 +120,7 @@ bool UPhysicsGrabComponent::TryGrab()
 
 	if (!CanGrab(HitActor, HitComponent))
 	{
+
 		return false;
 	}
 
@@ -226,8 +227,7 @@ void UPhysicsGrabComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	UPrimitiveComponent* Held = GetHeldComponent();
 
 	// 掴んでいた物が消えた・無効になった
-	if (!IsValid(Held) || !Held->IsSimulatingPhysics()
-		|| (Cast<AGrabbableObj>(HeldActor) && !Cast<AGrabbableObj>(HeldActor)->CanBeGrabbed()))
+	if (!IsValid(Held) || !Held->IsSimulatingPhysics() || (Cast<AGrabbableObj>(HeldActor) && !Cast<AGrabbableObj>(HeldActor)->CanBeGrabbed()))
 	{
 		Release();
 		return;
@@ -235,6 +235,7 @@ void UPhysicsGrabComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 
 	FVector ViewLocation;
 	FRotator ViewRotation;
+
 	if (!GetViewPoint(ViewLocation, ViewRotation))
 	{
 		Release();
